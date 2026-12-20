@@ -133,10 +133,10 @@ async function load(){$('rf').classList.add('spin');setTimeout(()=>$('rf').class
   if(B&&!first){const old={};(B.top||[]).forEach(e=>old[e.k]=e.r);prev=old;(nb.top||[]).slice(0,3).forEach(e=>{if(old[e.k]&&old[e.k]>e.r){toast(T('up_t',{n:e.n,r:e.r}));beep(660)}})}
   B=nb;lastT=Date.now();first=false;
   if(tg&&tg.initData){const m=await fetch(API+'api/lb/me',{headers:{'X-Init-Data':tg.initData},cache:'no-store'});if(m.ok){ME=await m.json();if(lastRank!==null&&ME.rank&&ME.rank<lastRank){beep(990);tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred('success')}lastRank=ME.rank||lastRank}}
-  applyL()}catch(e){}}
+  applyL();const eb=$('lberr');if(eb)eb.style.display='none'}catch(e){let eb=$('lberr');if(!eb){eb=document.createElement('div');eb.id='lberr';eb.style.cssText='position:fixed;left:10px;right:10px;top:10px;z-index:99;background:#7f1d1d;color:#fff;padding:10px 12px;border-radius:12px;font:12px/1.4 system-ui;word-break:break-all';document.body.appendChild(eb)}eb.style.display='block';eb.textContent='⚠️ Bot server e connect hocche na: '+(API||'(api link nai - /gp_page dewar por /start diye button theke khulo)')+'  ['+(e&&e.message||e)+']'}}
 function tick(){if(B){const s=Math.max(0,Math.floor((new Date(B.closes_at)-Date.now())/1000)),f=n=>String(n).padStart(2,'0');$('rs').textContent=`${f(Math.floor(s/3600))}:${f(Math.floor(s%3600/60))}:${f(s%60)}`;if(s===0&&Date.now()-lastT>3000)load()}
  $('up').textContent=lastT?num(Math.floor((Date.now()-lastT)/1000))+T('ago'):'-'}
 $('rf').onclick=load;$('lg').onclick=()=>{L=L==='bn'?'en':'bn';localStorage.setItem('lblang',L);applyL()};$('snd').onclick=()=>{mute=!mute;localStorage.setItem('lbmute',mute?'1':'0');applyL()};
 $('t0').onclick=()=>{view=0;render()};$('t1').onclick=()=>{view=1;render()};
 applyL();load();setInterval(load,8000);setInterval(tick,1000);
-</script></body></html>
+</script><div style="text-align:center;opacity:.35;font:10px system-ui;padding:6px 0 14px">lb v2</div></body></html>
